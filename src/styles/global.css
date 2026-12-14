@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+  --color-ink: #0b1f2a;
+  --color-ink-soft: #4a6070;
+  --color-sand: #faf7f2;
+  --color-cream: #f1e9dc;
+
+  --color-brand-50: #eef7fb;
+  --color-brand-100: #d8edf7;
+  --color-brand-200: #b5dbef;
+  --color-brand-300: #83c2e1;
+  --color-brand-400: #4aa2cd;
+  --color-brand-500: #2b85b4;
+  --color-brand-600: #1d6a97;
+  --color-brand-700: #1a567a;
+  --color-brand-800: #1a4866;
+  --color-brand-900: #1a3d56;
+  --color-brand-950: #0c2536;
+
+  --color-accent-50: #fff8ed;
+  --color-accent-100: #ffefd4;
+  --color-accent-200: #ffdba8;
+  --color-accent-300: #ffc171;
+  --color-accent-400: #fbbf4d;
+  --color-accent-500: #f5a623;
+  --color-accent-600: #d97f0a;
+  --color-accent-700: #b45f0c;
+  --color-accent-800: #924a11;
+  --color-accent-900: #783e12;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-sand font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white;
+  }
+
+  /*
+   * The hero text is sharp on load. As the section scrolls up and the text
+   * reaches the top of the screen it fades away. Driven by a CSS scroll-driven
+   * animation – no JavaScript. Unsupported browsers keep the text visible.
+   */
+  @keyframes hero-fade-out {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .hero-copy {
+      animation-name: hero-fade-out;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 75% cover 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-copy {
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,90 @@
+---
+import Icon from './Icon.astro';
+import logoLight from '../assets/logo-light.svg';
+import { nav, site, fullAddress, telHref, mailtoHref } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-brand-900/10 bg-brand-950 text-brand-100">
+  <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <a href="/" class="flex items-center" aria-label={`${site.name} – till startsidan`}>
+          <img
+            src={logoLight.src}
+            alt=""
+            width={logoLight.width}
+            height={logoLight.height}
+            class="h-11 w-auto sm:h-12"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-brand-200">
+          {site.tagline}. Vi ser till att ni tar er fram samt kommer hem tryggt.
+        </p>
+      </div>
+
+      <nav aria-label="Sidfotsmeny">
+        <h2 class="text-xs font-bold uppercase tracking-[0.18em] text-brand-300">
+          Sidor
+        </h2>
+        <ul class="mt-4 space-y-2.5">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-sm font-medium text-brand-100 transition hover:text-accent-300"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-[0.18em] text-brand-300">
+          Kontakt
+        </h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li>
+            <a
+              href={telHref}
+              class="flex items-start gap-2.5 text-brand-100 transition hover:text-accent-300"
+            >
+              <Icon name="phone" class="mt-0.5 size-4 shrink-0 text-brand-300" />
+              {site.phone}
+            </a>
+          </li>
+          <li>
+            <a
+              href={mailtoHref}
+              class="flex items-start gap-2.5 text-brand-100 transition hover:text-accent-300"
+            >
+              <Icon name="mail" class="mt-0.5 size-4 shrink-0 text-brand-300" />
+              {site.email}
+            </a>
+          </li>
+          <li class="flex items-start gap-2.5 text-brand-200">
+            <Icon name="map-pin" class="mt-0.5 size-4 shrink-0 text-brand-300" />
+            <span>{fullAddress}</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-brand-200">
+            <Icon name="clock" class="mt-0.5 size-4 shrink-0 text-brand-300" />
+            <span>{site.hours}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-brand-300 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} {site.legalName}. Alla rättigheter förbehållna.</p>
+    </div>
+  </div>
+</footer>

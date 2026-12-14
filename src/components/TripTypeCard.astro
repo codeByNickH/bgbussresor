@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import type { Trip } from '../data/trips';
+
+interface Props {
+  trip: Trip;
+}
+
+const { trip } = Astro.props;
+---
+
+<article
+  class="flex h-full flex-col gap-5 rounded-2xl border border-brand-900/10 bg-white p-6 shadow-sm"
+>
+  <span
+    class="grid size-12 place-items-center rounded-xl bg-brand-50 text-brand-700"
+  >
+    <Icon name={trip.icon} class="size-6" />
+  </span>
+
+  <div>
+    <h3 class="text-lg font-bold tracking-tight text-ink">{trip.title}</h3>
+    <p class="mt-1 text-sm font-semibold text-brand-700">{trip.tagline}</p>
+    <p class="mt-2 text-sm leading-relaxed text-ink-soft">{trip.blurb}</p>
+  </div>
+
+  <ul class="mt-auto space-y-2.5 border-t border-brand-900/10 pt-4">
+    {
+      trip.highlights.map((highlight) => (
+        <li class="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
+          <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-800">
+            <Icon name="check" class="size-3.5" strokeWidth={2.5} />
+          </span>
+          {highlight}
+        </li>
+      ))
+    }
+  </ul>
+</article>

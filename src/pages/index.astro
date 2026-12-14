@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TripTypeCard from '../components/TripTypeCard.astro';
+import CTA from '../components/CTA.astro';
+import { trips } from '../data/trips';
+---
+
+<BaseLayout>
+  <Hero />
+
+  <section
+    id="resor"
+    class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24"
+  >
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-700">
+        Resor vi gör
+      </p>
+      <h2
+        class="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl"
+      >
+        En resa för varje grupp
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-ink-soft">
+        Skola, idrott, företag eller förening – vi har kört det mesta. Allt kan
+        anpassas: tider, stopp, bussar och program.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        trips.map((trip) => (
+          <TripTypeCard trip={trip} />
+        ))
+      }
+    </div>
+
+    <p class="mt-8 max-w-2xl text-sm leading-relaxed text-ink-soft">
+      Priset beror på sträcka, datum och antal resenärer. Ni får alltid ett fast
+      prisförslag innan vi bokar.
+    </p>
+  </section>
+
+  <CTA />
+</BaseLayout>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c2536"/>
+      <stop offset="0.6" stop-color="#1a4866"/>
+      <stop offset="1" stop-color="#1d6a97"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.15" r="0.6">
+      <stop offset="0" stop-color="#f5a623" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f5a623" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#ffffff" opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <path d="M120 520 C 300 430, 240 330, 470 300 S 900 220, 1020 110"
+        fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4"
+        stroke-linecap="round" stroke-dasharray="3 18"/>
+
+  <g transform="translate(96 84)">
+    <rect width="76" height="76" rx="18" fill="#f5a623"/>
+    <g fill="none" stroke="#0c2536" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 26v12"/>
+      <path d="M42 26v12"/>
+      <path d="M14 40h42"/>
+      <path d="M54 54h5c.8 0 1.4-1.9 1.8-3.4.2-1.2.3-2.4 0-3.5l-2.4-8.6A5 5 0 0 0 53.5 34H20a5 5 0 0 0-5 5v14h5"/>
+      <circle cx="28" cy="54" r="4"/>
+      <path d="M32 54h11"/>
+      <circle cx="48" cy="54" r="4"/>
+    </g>
+  </g>
+
+  <text x="96" y="252" fill="#ffffff" font-family="DejaVu Sans, Arial, sans-serif" font-size="76" font-weight="bold" letter-spacing="-2">BG Bussresor</text>
+
+  <text x="96" y="330" fill="#d8edf7" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="normal">Skräddarsydda bussresor för</text>
+  <text x="96" y="384" fill="#d8edf7" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="normal">skolor, lag och företag</text>
+
+  <rect x="96" y="440" width="360" height="56" rx="28" fill="#f5a623"/>
+  <text x="276" y="477" fill="#0c2536" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle">Få en kostnadsfri offert</text>
+
+  <text x="96" y="566" fill="#83c2e1" font-family="DejaVu Sans, Arial, sans-serif" font-size="26">bgbussresor.se  ·  070-123 45 67</text>
+</svg>
