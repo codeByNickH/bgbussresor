@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { site, telHref } from '../data/site';
+import { site, telHref, withBase } from '../data/site';
 
 interface Props {
   title?: string;
@@ -42,7 +42,7 @@ const {
 
       <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
         <a
-          href="/kontakt"
+          href={withBase('/kontakt')}
           class="inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 px-6 py-3.5 text-sm font-bold text-brand-950 transition hover:bg-accent-400"
         >
           Få offert

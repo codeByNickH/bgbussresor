@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import { withBase } from '../data/site';
 ---
 
 <BaseLayout
@@ -26,14 +27,14 @@ import Icon from '../components/Icon.astro';
 
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
       <a
-        href="/"
+        href={withBase('/')}
         class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-900 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-800"
       >
         Till startsidan
         <Icon name="arrow-right" class="size-4" />
       </a>
       <a
-        href="/kontakt"
+        href={withBase('/kontakt')}
         class="inline-flex items-center justify-center rounded-full border border-brand-900/15 bg-white px-6 py-3.5 text-sm font-bold text-ink transition hover:border-brand-900/30 hover:bg-brand-50"
       >
         Kontakta oss

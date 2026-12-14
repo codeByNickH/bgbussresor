@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import logoLight from '../assets/logo-light.svg';
-import { nav, site, fullAddress, telHref, mailtoHref } from '../data/site';
+import { nav, site, fullAddress, telHref, mailtoHref, withBase } from '../data/site';
 
 const year = new Date().getFullYear();
 ---
@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
   <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
     <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
-        <a href="/" class="flex items-center" aria-label={`${site.name} – till startsidan`}>
+        <a href={withBase('/')} class="flex items-center" aria-label={`${site.name} – till startsidan`}>
           <img
             src={logoLight.src}
             alt=""
@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
             nav.map((item) => (
               <li>
                 <a
-                  href={item.href}
+                  href={withBase(item.href)}
                   class="text-sm font-medium text-brand-100 transition hover:text-accent-300"
                 >
                   {item.label}

@@ -8,7 +8,7 @@ export const site = {
   tagline: 'Skräddarsydda bussresor för skolor, lag, föreningar och företag',
   description:
     'BG Bussresor ordnar skräddarsydda bussresor för skolor, idrottslag, föreningar och företag. Vi planerar, kör och tar hand om detaljerna.',
-  url: 'https://www.bgbussresor.se', // PLACEHOLDER
+  url: 'https://codebynickh.github.io/bgbussresor/', // PLACEHOLDER
   email: 'info@bgbussresor.se', // PLACEHOLDER
   phone: '070-324 88 25', // PLACEHOLDER
   phoneHref: '+46703248825', // PLACEHOLDER
@@ -27,6 +27,10 @@ export const site = {
     { value: '4,9/5', label: 'i kundbetyg' },
   ],
 } as const;
+
+export const baseUrl = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/`;
+export const withBase = (path: string) =>
+  `${baseUrl}${path.replace(/^\/+/, '')}`;
 
 export const nav = [
   { href: '/', label: 'Hem' },

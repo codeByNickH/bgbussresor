@@ -7,7 +7,8 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://www.bgbussresor.se',
+  site: 'https://codebynickh.github.io',
+  base: '/bgbussresor',
   integrations: [react(), sitemap()],
 
   prefetch: {
